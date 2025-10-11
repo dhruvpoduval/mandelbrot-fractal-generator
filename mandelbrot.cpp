@@ -50,27 +50,27 @@ int main() {
             double imag = imag_min + (y / (double)HEIGHT) * (imag_max - imag_min);
 
             int iter = mandelbrot(real, imag);
-	    int r, g, b;
+            int r, g, b;
 
-            // Map iteration count to color (simple gradient)
-	    if(x == origin_x && y == origin_y){
-		    r=255;
-		    g=0;
-		    b=0;
-	    }else{
-		    int color = (int)(255.0 * iter / MAX_ITER);
-	            r = 255 - color;
-		    b = 255 - color;
-		    g = 255 - color;
-	    }
+                // Map iteration count to color (simple gradient)
+            if(x == origin_x && y == origin_y){
+                r=255;
+                g=0;
+                b=0;
+            }else{
+                int color = (int)(255.0 * iter / MAX_ITER);
+                    r = 255 - color;
+                b = 255 - color;
+                g = 255 - color;
+            }
 
-	    // suppose to find pixel (2, 1) -> we skip one full row, and move 2 pixels further. So pixel index is 6, but in byte terms (6*3) - buffer[18] is the R for this pixel.
-	    
-	    // This mapping logic is used everywhere, from rendering, simulations, game engines to scientific visualizatoins, gpu compute shaders and ray tracing.
-	    int index = (y*WIDTH+x) * 3;
-	    image[index + 0] = r;
-	    image[index + 1] = g;
-	    image[index + 2] = b;
+            // suppose to find pixel (2, 1) -> we skip one full row, and move 2 pixels further. So pixel index is 6, but in byte terms (6*3) - buffer[18] is the R for this pixel.
+            
+            // This mapping logic is used everywhere, from rendering, simulations, game engines to scientific visualizatoins, gpu compute shaders and ray tracing.
+            int index = (y*WIDTH+x) * 3;
+            image[index + 0] = r;
+            image[index + 1] = g;
+            image[index + 2] = b;
 
             //image << r << " " << g << " " << b << " ";
         }
