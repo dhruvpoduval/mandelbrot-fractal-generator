@@ -41,6 +41,20 @@ int mandelbrot(double c_real, double c_imag) {
     return iter;
 }
 
+// ------------------------------------------------------
+// Color mapping function - trying out different patterns
+// ------------------------------------------------------
+
+void getColor(int iter, int max_iter, unsigned char& r, unsigned char& g, unsigned char& b){
+    // Using sqrt - this gives a better feel to the gradient
+    //double t = sqrt((double) iter / max_iter); // normalized iteration count [0, 1]
+
+    //Using logarithmic scaling for more detailed grading of the low iteration count regions.
+    double t = log((double)iter+1) / log((double)max_iter+1);
+    // Pattern 1: Simple grayscale
+    r = g = b = 255 * t;
+}
+
 int main() {
     // Define the region of the complex plane we want to render
     double real_min = -2.0, real_max = 1.0;
@@ -64,7 +78,7 @@ int main() {
 
             int iter = mandelbrot(real, imag);
 
-            int r, g, b;
+            unsigned char r, g, b;
 
                 // Map iteration count to color (simple gradient)
             if(x == origin_x && y == origin_y){
@@ -72,15 +86,15 @@ int main() {
                 g=0;
                 b=0;
             }else{
-                int color = (int)(255.0 * iter / MAX_ITER);
-                    r = 255 - color;
-                b = 255 - color;
-                g = 255 - color;
+                // call the color mapping function
+                getColor(iter, MAX_ITER, r, g, b);
             }
 
             // suppose to find pixel (2, 1) -> we skip one full row, and move 2 pixels further. So pixel index is 6, but in byte terms (6*3) - buffer[18] is the R for this pixel.
             
             // This mapping logic is used everywhere, from rendering, simulations, game engines to scientific visualizatoins, gpu compute shaders and ray tracing.
+
+            // This block of code is basically flattening the 2D image array into a 1D array.
             int index = (y*WIDTH+x) * 3;
             image[index + 0] = r;
             image[index + 1] = g;
